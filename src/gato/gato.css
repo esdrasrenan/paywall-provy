@@ -1,0 +1,417 @@
+/*
+ * Tudo que o gato precisa de estilo. As cores saem de duas, no tom da identidade do Provy. Para
+ * trocar, defina num elemento acima dele:
+ *
+ *   --gato-destaque  o amarelo: olhos, detalhes e fundo do card
+ *   --gato-acento    o laranja: livro de cima, base do notebook, mastro da bandeira
+ *   --gato-escala    tamanho da cena (1 = 320 px de largura)
+ *   --gato-fonte     fonte dos textos nos livros e nos adesivos
+ *   --gato-adesivo   cor do contorno (branco)
+ */
+.gato,
+.gato-cena,
+.gato-fundo {
+  --tinta: #1e1917;
+  --ouro: var(--gato-destaque, #fabb1c);
+  --laranja: var(--gato-acento, #fb9d22);
+  --laranja-escuro: color-mix(in oklab, var(--laranja) 88%, #7a2e00);
+  --adesivo: var(--gato-adesivo, white);
+  --papel: color-mix(in oklab, var(--ouro) 5%, white);
+  --creme: color-mix(in oklab, var(--ouro) 32%, white);
+  --areia: color-mix(in oklab, var(--ouro) 52%, #f1e4cf);
+  --ceu-1: color-mix(in oklab, var(--ouro) 80%, white);
+  --ceu-2: color-mix(in oklab, var(--ouro) 50%, white);
+  --clarao: rgb(255 255 255 / 20%);
+  --sombra: color-mix(in oklab, var(--laranja) 62%, black);
+}
+
+/* Clarear com branco apaga o amarelo. Onde dá, o céu clareia sem perder a cor. */
+@supports (color: oklch(from red l c h)) {
+  .gato,
+  .gato-cena,
+  .gato-fundo {
+    --ceu-1: oklch(from var(--ouro) calc(l + 0.055) calc(c * 0.94) calc(h + 6));
+    --ceu-2: oklch(from var(--ouro) calc(l + 0.075) calc(c * 0.7) calc(h + 6));
+  }
+}
+
+/* Pelagens */
+.gato {
+  --corpo: var(--tinta);
+  --linha: var(--tinta);
+  --orelha: var(--corpo);
+  --miolo: #4b3a2d;
+  --bigode: var(--corpo);
+  --mascara: var(--corpo);
+  --peito: transparent;
+  --cauda: var(--corpo);
+  --ponta: var(--cauda);
+  --braco: var(--corpo);
+  --pata: var(--braco);
+  --olho: var(--ouro);
+  --boca: var(--olho);
+  --bochecha: color-mix(in oklab, var(--laranja) 46%, var(--tinta));
+  overflow: visible;
+}
+.gato[data-pelo="frajola"] {
+  --mascara: #fffaf0;
+  --peito: #fffaf0;
+  --pata: #fffaf0;
+  --boca: var(--tinta);
+}
+.gato[data-pelo="caramelo"] {
+  --corpo: #e5863a;
+  --linha: #a9541a;
+  --miolo: #f9c9a0;
+  --bigode: #a9541a;
+  --peito: #fbe3c6;
+  --ponta: #a9541a;
+  --pata: #fbe3c6;
+  --olho: var(--tinta);
+  --bochecha: #f7a98a;
+}
+.gato[data-pelo="siames"] {
+  --corpo: #ecd9b8;
+  --orelha: #3a281e;
+  --miolo: #7b5a45;
+  --bigode: #3a281e;
+  --mascara: #3a281e;
+  --peito: #f8edd8;
+  --cauda: #3a281e;
+  --braco: #3a281e;
+  --olho: #9fd0ee;
+  --bochecha: #7d4a35;
+}
+.gato[data-pelo="cinza"] {
+  --corpo: #7d848c;
+  --linha: #4a5058;
+  --miolo: #d9b8b0;
+  --bigode: #4a5058;
+  --ponta: #4a5058;
+  --olho: #fffaf0;
+  --bochecha: #c98f88;
+}
+
+/* Peças do gato */
+.gato-bigodes,
+.gato-braco,
+.gato-olho,
+.gato-boca {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.gato-bigodes {
+  stroke: var(--bigode);
+  stroke-width: 6.8;
+}
+.gato-braco {
+  stroke: var(--braco);
+  stroke-width: 17;
+}
+.gato-olho {
+  stroke: var(--olho);
+}
+.gato-boca {
+  stroke: var(--boca);
+  stroke-width: 2.5;
+}
+.gato-pata {
+  stroke: var(--adesivo);
+  paint-order: stroke;
+}
+.gato-borla {
+  fill: var(--papel);
+  stroke: var(--papel);
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+.gato-borla path:first-child {
+  fill: none;
+}
+.gato-bloco {
+  fill: var(--creme);
+  transition: fill 0.3s;
+}
+.gato-bloco[data-feito] {
+  fill: var(--cor);
+}
+/* A mesma silhueta, branca e 5 unidades maior para cada lado. */
+.gato-contorno :is(path, ellipse, rect, circle) {
+  fill: var(--adesivo);
+  stroke: var(--adesivo);
+  stroke-width: 10;
+  stroke-linejoin: round;
+}
+.gato-contorno .gato-bigodes {
+  fill: none;
+  stroke-width: 16;
+}
+.gato-contorno .gato-braco {
+  fill: none;
+  stroke-width: 27;
+}
+.gato-ronco {
+  fill: var(--tinta);
+  stroke: var(--adesivo);
+  stroke-width: 5;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  font-family: var(--gato-fonte, inherit);
+  font-weight: 800;
+  transform-box: fill-box;
+  animation: gato-ronco 3.6s ease-out infinite both;
+}
+
+/* A cena */
+.gato-cena {
+  --u: calc(var(--gato-escala, 1) * 1px);
+  position: relative;
+  width: calc(var(--u) * 320);
+  flex: none;
+}
+.gato-cena > svg {
+  position: absolute;
+  pointer-events: none;
+}
+.gato-inteiro {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: calc(var(--u) * 200);
+}
+.gato-adesivo {
+  overflow: visible;
+  color: var(--tinta);
+  fill: currentColor;
+  font-family: var(--gato-fonte, inherit);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  rotate: var(--giro);
+  /* A sombra fica pronta uma vez: só a posição muda, fora da thread principal. */
+  filter: drop-shadow(0 4px 5px color-mix(in oklab, var(--sombra) 24%, transparent));
+  animation: gato-flutua 7s ease-in-out infinite alternate;
+  will-change: transform;
+}
+.gato-adesivo path {
+  fill: none;
+}
+.gato-borda {
+  fill: var(--adesivo);
+  stroke: var(--adesivo);
+  stroke-width: 8;
+}
+.gato-estrela {
+  fill: var(--gato-estrela, white);
+  animation: gato-estrela 3.8s ease-in-out infinite;
+  will-change: transform;
+}
+.gato-vento {
+  fill: none;
+  stroke: white;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.gato-morrinho {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+/* A cor do card já com os dois círculos por cima, para emendar nele. */
+.gato-morrinho circle {
+  fill: color-mix(in srgb, var(--ceu-1) 64%, white);
+}
+.gato-morrinho circle + circle {
+  fill: rgb(255 255 255 / 34%);
+}
+.gato-festa {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: calc(var(--u) * 264);
+  overflow: visible;
+}
+.gato-festa path {
+  stroke-width: 6;
+  stroke-linecap: round;
+  opacity: 0;
+  animation: gato-festa 0.75s cubic-bezier(0.16, 0.8, 0.4, 1) backwards;
+}
+.gato-toque {
+  position: absolute;
+  top: 0;
+  left: calc(var(--u) * 104);
+  width: calc(var(--u) * 112);
+  height: calc(var(--u) * 156);
+  padding: 0;
+  border: 0;
+  border-radius: calc(var(--u) * 44);
+  background: none;
+  cursor: pointer;
+  /* Arrastar para os lados é carinho; para cima e para baixo, a página rola normalmente. */
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Livros: lombadas deitadas, com as faixas e o contorno dos livros da estante. */
+.gato-livro {
+  --faixa: var(--tinta);
+  position: absolute;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  padding: 0 calc(var(--u) * 34) 0 calc(var(--u) * 30);
+  border: 0;
+  border-radius: calc(var(--u) * 7);
+  /* As faixas: duas finas à esquerda e uma à direita. */
+  background:
+    linear-gradient(var(--faixa) 0 0) calc(var(--u) * 11) 0 / calc(var(--u) * 5) 100% no-repeat,
+    linear-gradient(var(--faixa) 0 0) calc(var(--u) * 19) 0 / calc(var(--u) * 2.5) 100% no-repeat,
+    linear-gradient(var(--faixa) 0 0) calc(100% - var(--u) * 14) 0 / calc(var(--u) * 5) 100%
+      no-repeat,
+    var(--capa);
+  box-shadow:
+    0 0 0 calc(var(--u) * 4) var(--adesivo),
+    0 calc(var(--u) * 7) calc(var(--u) * 12) color-mix(in oklab, var(--sombra) 26%, transparent);
+  color: var(--tinta);
+  font: 700 calc(var(--u) * 14) / 1 var(--gato-fonte, inherit);
+  letter-spacing: -0.02em;
+  text-align: left;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.gato-livro > span {
+  overflow: hidden;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.gato-livro[data-lombada="1"] {
+  --capa: linear-gradient(color-mix(in oklab, var(--laranja) 88%, white), var(--laranja));
+}
+.gato-livro[data-lombada="2"] {
+  --capa: linear-gradient(var(--papel), color-mix(in oklab, var(--ouro) 14%, white));
+  --faixa: var(--ouro);
+}
+.gato-livro[data-lombada="3"] {
+  --capa: linear-gradient(#2e2723, var(--tinta));
+  --faixa: var(--ouro);
+  border-radius: calc(var(--u) * 7) calc(var(--u) * 7) 0 0;
+  color: var(--creme);
+  /* O de baixo encosta na borda do card: o contorno não passa dela. */
+  clip-path: inset(calc(var(--u) * -4) calc(var(--u) * -4) 0);
+}
+button.gato-livro {
+  cursor: pointer;
+}
+button.gato-livro:focus-visible {
+  transform: translateX(calc(var(--u) * -12));
+}
+@media (hover: hover) {
+  button.gato-livro:hover {
+    transform: translateX(calc(var(--u) * -12));
+  }
+}
+
+/*
+ * O fundo do card. O <i> é o centro dos círculos: posicione-o com --fundo-direita e --fundo-base
+ * (ou --fundo-topo), e mude o tamanho com --fundo-raio.
+ */
+.gato-fundo {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  background: linear-gradient(var(--ceu-1), var(--ceu-2));
+  pointer-events: none;
+}
+.gato-fundo i {
+  position: absolute;
+  top: var(--fundo-topo, auto);
+  right: var(--fundo-direita, 160px);
+  bottom: var(--fundo-base, auto);
+}
+.gato-fundo i::before,
+.gato-fundo i::after {
+  --r: var(--fundo-raio, 260px);
+  content: "";
+  position: absolute;
+  inset: calc(var(--r) * -1);
+  border-radius: 50%;
+  background: var(--clarao);
+  animation: gato-respira 7s ease-in-out infinite alternate;
+  will-change: transform;
+}
+.gato-fundo i::after {
+  --r: calc(var(--fundo-raio, 260px) * 0.64);
+  animation-delay: -3s;
+}
+
+@keyframes gato-respira {
+  to {
+    transform: scale(1.07);
+  }
+}
+@keyframes gato-flutua {
+  from {
+    transform: translateY(-2%) rotate(-0.8deg);
+  }
+  to {
+    transform: translateY(2%) rotate(1.2deg);
+  }
+}
+@keyframes gato-ronco {
+  0% {
+    opacity: 0;
+    transform: translate(0, 8px) scale(0.6);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-16px, -30px) scale(1.15);
+  }
+}
+@keyframes gato-estrela {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+  45% {
+    transform: scale(0.55) rotate(45deg);
+  }
+  60% {
+    transform: scale(1.12) rotate(90deg);
+  }
+}
+@keyframes gato-festa {
+  from {
+    opacity: 0;
+    transform: translateX(84px);
+  }
+  20%,
+  60% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translateX(var(--longe));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gato-estrela,
+  .gato-adesivo,
+  .gato-fundo i::before,
+  .gato-fundo i::after {
+    animation: none;
+  }
+  .gato-festa {
+    display: none;
+  }
+  .gato-ronco {
+    animation: none;
+    opacity: 0.8;
+  }
+}

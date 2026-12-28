@@ -1,0 +1,1267 @@
+/* As cores, a fonte e os cantos são os mesmos da demonstração do gato e das telas do Provy. */
+:root {
+  color-scheme: light;
+  --mesa: oklch(0.955 0.006 75);
+  --folha: oklch(1 0 0);
+  --texto: #1e1917;
+  --apoio: oklch(0.47 0.015 55);
+  --linha: oklch(0.24 0.015 50 / 14%);
+  --trilho: oklch(0.965 0.006 75);
+  --escolhido: color-mix(in oklab, var(--gato-destaque) 13%, white);
+  --etiqueta: white;
+  --marcado: white;
+  --principal: #1e1917;
+  --noPrincipal: white;
+  --gato-destaque: #fabb1c;
+  --gato-acento: #fb9d22;
+  --gato-fonte: "Inter Variable", system-ui, sans-serif;
+  font-family: "Inter Variable", system-ui, sans-serif;
+}
+:root[data-tema="escuro"] {
+  color-scheme: dark;
+  --mesa: oklch(0.145 0.005 60);
+  --folha: oklch(0.195 0.008 50);
+  --texto: oklch(0.96 0.006 75);
+  --apoio: oklch(0.75 0.012 70);
+  --linha: oklch(1 0 0 / 16%);
+  --trilho: oklch(0.255 0.009 55);
+  --escolhido: color-mix(in oklab, var(--gato-destaque) 14%, var(--folha));
+  --etiqueta: oklch(0.29 0.01 55);
+  --marcado: oklch(0.27 0.01 55);
+  --principal: oklch(0.96 0.006 75);
+  --noPrincipal: #1e1917;
+}
+
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--mesa);
+  color: var(--texto);
+  font-size: 15px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+}
+h1,
+h2,
+p,
+ul,
+ol,
+figure,
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+ul,
+ol {
+  list-style: none;
+}
+fieldset {
+  min-width: 0;
+}
+button,
+a {
+  font: inherit;
+  color: inherit;
+}
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+:focus-visible,
+label:has(:focus-visible) {
+  outline: 2px solid var(--texto);
+  outline-offset: 2px;
+}
+label {
+  position: relative;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+label > input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* A mesa: perfis de um lado, a proposta no meio, a tela de hoje do outro. */
+.mesa {
+  display: grid;
+  grid-template-columns: 280px auto;
+  justify-content: center;
+  align-items: center;
+  gap: 96px;
+  min-height: 100dvh;
+  padding: 24px 32px;
+}
+.perfis legend {
+  margin-bottom: 16px;
+  padding: 0;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+.perfis label {
+  display: block;
+  margin: 0 -14px 2px;
+  padding: 11px 14px;
+  border-radius: 14px;
+  transition: background 0.15s;
+}
+.perfis b {
+  display: block;
+  font-weight: 600;
+}
+.perfis span {
+  color: var(--apoio);
+}
+.perfis label:has(:checked) {
+  background: var(--marcado);
+  box-shadow: 0 1px 2px oklch(0.2 0.01 60 / 12%);
+}
+.escolha {
+  display: flex;
+  width: fit-content;
+  margin-top: 10px;
+  padding: 4px;
+  border-radius: 14px;
+  background: color-mix(in oklab, var(--texto) 7%, transparent);
+  font-weight: 500;
+}
+.perfis + .escolha {
+  margin-top: 24px;
+}
+.escolha label {
+  display: grid;
+  place-items: center;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 10px;
+  transition: background 0.15s;
+}
+.escolha label:has(:checked) {
+  background: var(--marcado);
+  box-shadow: 0 1px 2px oklch(0.2 0.01 60 / 12%);
+}
+.tema {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+  font-weight: 500;
+}
+.tema::before {
+  content: "";
+  width: 36px;
+  height: 22px;
+  border-radius: 11px;
+  background: radial-gradient(circle at 11px 50%, white 8px, transparent 8.5px) var(--apoio);
+  transition: background-position 0.15s;
+}
+.tema:has(:checked)::before {
+  background: radial-gradient(circle at 25px 50%, #1e1917 8px, transparent 8.5px)
+    var(--gato-destaque);
+}
+.aparelho {
+  position: relative;
+  width: 405px;
+  height: 864px;
+  /* clip, e não hidden: com hidden o foco ainda consegue rolar a tela por dentro. */
+  overflow: clip;
+  border: 6px solid #1e1917;
+  border-radius: 58px;
+  background: var(--folha);
+  --alto: 54px;
+  --base: 34px;
+}
+.aparelho[data-celular="android"] {
+  --alto: 44px;
+  --base: 48px;
+  border-radius: 44px;
+}
+:root[data-tema="escuro"] .aparelho {
+  border-color: oklch(0.36 0.01 60);
+}
+.barraDoSistema {
+  position: absolute;
+  z-index: 3;
+  inset: 0 0 auto;
+  height: 52px;
+  color: #1e1917;
+  font-size: 16px;
+  font-weight: 600;
+  pointer-events: none;
+}
+.barraDoSistema span {
+  position: absolute;
+  top: 17px;
+  left: 44px;
+}
+.barraDoSistema i {
+  position: absolute;
+  top: 11px;
+  left: 50%;
+  width: 120px;
+  height: 35px;
+  margin-left: -60px;
+  border-radius: 18px;
+  background: black;
+}
+[data-celular="android"] .barraDoSistema {
+  height: 40px;
+  font-size: 14px;
+}
+[data-celular="android"] .barraDoSistema span {
+  top: 11px;
+  left: 26px;
+}
+[data-celular="android"] .barraDoSistema i {
+  top: 11px;
+  width: 20px;
+  height: 20px;
+  margin-left: -10px;
+}
+/* A área que o sistema ocupa embaixo: nada do paywall entra aqui. */
+.barraDeBaixo {
+  position: absolute;
+  z-index: 5;
+  inset: auto 0 0;
+  display: grid;
+  place-items: center;
+  height: var(--base);
+  color: var(--texto);
+  pointer-events: none;
+}
+[data-celular="iphone"] .barraDeBaixo::after {
+  content: "";
+  align-self: end;
+  width: 138px;
+  height: 5px;
+  margin-bottom: 8px;
+  border-radius: 3px;
+  background: currentColor;
+}
+.barraDeBaixo svg {
+  width: 226px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  opacity: 0.75;
+}
+.nota {
+  margin-top: 16px;
+  color: var(--apoio);
+  font-size: 13px;
+}
+
+/* O paywall */
+.paywall {
+  --lado: 20px;
+  position: relative;
+  height: 100%;
+  background: var(--folha);
+}
+.rolagem {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden auto;
+  padding: var(--alto) var(--lado) var(--base);
+  scrollbar-width: none;
+}
+.rolagem > * {
+  flex: none;
+}
+/* Uma cor só: quem chama a atenção é o título e o gato. */
+.topo {
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(var(--alto) + 246px);
+  background: #ffd766;
+}
+.paywall header,
+.paywall h1,
+.papel {
+  position: relative;
+  color: #1e1917;
+}
+.paywall header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 32px;
+}
+.produto {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.agoraNao {
+  height: 44px;
+  margin-right: -10px;
+  padding: 0 10px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.paywall h1 {
+  /* Coluna estreita à esquerda, gato à direita, os dois no mesmo chão: a borda do papel. */
+  width: min(200px, 56.6%);
+  margin-top: 24px;
+  outline: none;
+  text-wrap: balance;
+  font-size: min(28px, 7.1vw);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.045em;
+}
+
+/* Textos que se revezam no mesmo lugar. Um entra enquanto o outro sai: nunca fica vazio. */
+.troca {
+  display: grid;
+  align-items: end;
+}
+.troca > span {
+  grid-area: 1 / 1;
+  transition: opacity 0.26s linear;
+}
+.troca > [data-ativo="false"] {
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity 0.26s linear,
+    visibility 0s 0.26s;
+}
+
+/* O papel em que o gato senta. */
+.papel {
+  --gato-escala: 0.68;
+  margin-top: 26px;
+  padding: 16px 18px 14px;
+  border-radius: 20px;
+  background: white;
+  box-shadow: 0 10px 24px oklch(0.45 0.09 70 / 14%);
+}
+.papel > .gato-cena {
+  position: absolute;
+  /* A cena tem ar dos dois lados do gato: encosta na beirada da tela, sem passar dela. */
+  right: calc(-1 * var(--lado));
+  bottom: 100%;
+}
+/* Na festa, só o capelo e a patinha: a bandeira e os confetes passariam por cima do texto. */
+.papel .gato-festa,
+.papel [data-p="bandeira"] {
+  display: none;
+}
+/* Sem o disco e sem as estrelas: aqui o gato divide a linha com o título. */
+.papel > .gato-cena > :is(.gato-morrinho, .gato-estrela) {
+  display: none;
+}
+.papel h2 {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.barras {
+  display: grid;
+  gap: 11px;
+  margin-top: 12px;
+}
+.barras li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 5px 12px;
+  font-weight: 500;
+}
+.barras b {
+  justify-self: end;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+.barras i {
+  grid-column: 1 / -1;
+  height: 8px;
+  border-radius: 4px;
+  transition: background 0.3s;
+}
+/* Trilho só quando há um total: nota vai até 10. Nos assuntos, a barra maior não é 100%. */
+.barras[data-total] i {
+  background: oklch(0.945 0.012 80);
+}
+.barras i::before {
+  content: "";
+  display: block;
+  width: calc(var(--parte) * 100%);
+  height: 100%;
+  border-radius: 4px;
+  background: var(--gato-destaque);
+  transform-origin: left;
+  transition: width 0.55s cubic-bezier(0.3, 0.7, 0.2, 1) calc(var(--ordem) * 50ms);
+  animation: risca 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--ordem) * 70ms) backwards;
+}
+.barras li[data-meta] i::before {
+  background: repeating-linear-gradient(
+    115deg,
+    var(--gato-destaque) 0 6px,
+    color-mix(in oklab, var(--gato-destaque) 45%, white) 6px 11px
+  );
+}
+
+/* As datas: o mesmo desenho no papel e no painel. */
+.datas {
+  display: grid;
+  gap: 15px;
+  margin-top: 16px;
+}
+.datas li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  padding-left: 24px;
+}
+.datas b {
+  font-weight: 600;
+}
+.datas li::before {
+  content: "";
+  position: absolute;
+  top: 5px;
+  left: 0;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--gato-destaque);
+}
+.datas li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 5px;
+  bottom: -20px;
+  left: 4.5px;
+  width: 2px;
+  background: var(--gato-destaque);
+}
+.fonte {
+  margin-top: 12px;
+  color: oklch(0.47 0.015 55);
+  font-size: 13px;
+}
+
+.barras b > .troca {
+  justify-items: end;
+}
+/* Como nos stories: uma parte por prova, na largura do papel, e a da vez enche. */
+.passos {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  align-items: end;
+  gap: 4px;
+  height: 44px;
+  padding: 0 18px;
+}
+.passos i {
+  flex: 1;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: oklch(0.9 0.012 75);
+}
+.passos [data-lida="true"] {
+  background: #1e1917;
+}
+/* Enche no tempo de ler o que está no papel. */
+.tempo {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: #1e1917;
+  transform-origin: left;
+  animation: enche linear both;
+}
+.tempo[data-pausado="true"] {
+  animation-play-state: paused;
+}
+.enviar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.enviar .icone {
+  width: 18px;
+}
+.papel > .enviar {
+  justify-content: flex-start;
+  margin: 12px 0 -14px;
+  border-top: 1px solid oklch(0.24 0.015 50 / 12%);
+}
+
+/* Nomes presos com fita, como no site do Provy. */
+.provas {
+  position: relative;
+  display: flex;
+  gap: 8px;
+  margin-top: 30px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+/* Sem saber a prova, os nomes são uma pergunta. Ela continua ali depois da resposta: nada pula. */
+.provas[data-pergunta="true"] {
+  margin-top: 64px;
+}
+.escolha legend,
+.planos legend,
+.provas:not([data-pergunta="true"]) legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.provas[data-pergunta="true"] legend {
+  position: absolute;
+  top: -39px;
+  padding: 0;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.provas label,
+.provas > span {
+  position: relative;
+  display: grid;
+  flex: 1 0 auto;
+  place-items: center;
+  height: 42px;
+  padding: 0 8px;
+  border-radius: 7px;
+  background: var(--etiqueta);
+  box-shadow: 0 1px 4px oklch(0.2 0.02 60 / 16%);
+  rotate: var(--giro, -1.4deg);
+  transition:
+    background 0.15s,
+    rotate 0.2s;
+}
+.provas > :nth-child(even) {
+  --giro: 1.2deg;
+}
+.provas > :nth-child(3n) {
+  --fita: #7fb2f0;
+}
+.provas > :nth-child(3n + 1) {
+  --fita: #f3a0b5;
+}
+.provas > :nth-child(4n + 5) {
+  --fita: #8fcf9f;
+}
+.provas label::after,
+.provas > span:not(.mais)::after {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: calc(50% - 13px);
+  width: 26px;
+  height: 10px;
+  background: color-mix(in srgb, var(--fita, var(--gato-destaque)) 85%, transparent);
+  rotate: -3deg;
+}
+.provas > .mais {
+  flex: none;
+  background: none;
+  box-shadow: none;
+  color: var(--apoio);
+  rotate: none;
+}
+.provas label:has(:checked) {
+  background: var(--texto);
+  color: var(--folha);
+  rotate: 0deg;
+}
+
+/* Só passando por ela, ainda não é escolha. */
+.provas[data-alternando="true"] label:has(:checked) {
+  background: var(--escolhido);
+  color: var(--texto);
+  box-shadow: inset 0 0 0 2px var(--gato-destaque);
+}
+.provas .tempo {
+  position: absolute;
+  inset: auto 9px 6px;
+  height: 3px;
+  background: var(--texto);
+}
+
+.ganhos.ganhos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 28px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.32;
+  text-align: center;
+  text-wrap: balance;
+}
+.ganhos li {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 8px;
+}
+
+/* Os adesivos dos benefícios. */
+.miniatura {
+  --ciclo: 10.5s;
+  width: 68px;
+  overflow: visible;
+  filter: drop-shadow(0 1.5px 2.5px oklch(0.35 0.05 60 / 26%));
+}
+.ganhos li:nth-child(odd) .miniatura {
+  rotate: -3deg;
+}
+.ganhos li:nth-child(2) .miniatura {
+  rotate: 2.5deg;
+}
+.miniatura .borda {
+  fill: white;
+  stroke: white;
+  stroke-width: 6;
+  stroke-linejoin: round;
+}
+.miniatura .folha {
+  fill: #fffdf8;
+  stroke: #1e1917;
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+}
+.miniatura .tinta {
+  fill: #1e1917;
+}
+.miniatura .ouro {
+  fill: var(--gato-destaque);
+}
+.miniatura .rosa {
+  fill: #f3a0b5;
+}
+.miniatura .azul {
+  fill: #7fb2f0;
+}
+.miniatura .verde {
+  fill: #8fcf9f;
+}
+.miniatura .areia {
+  fill: #dcd3c6;
+}
+.miniatura .creme {
+  fill: #f3ede3;
+}
+.miniatura .vazio {
+  fill: white;
+  stroke: #cfc5b7;
+  stroke-width: 1.8;
+}
+.miniatura .risco {
+  fill: none;
+  stroke: #1e1917;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.miniatura .risco.fino {
+  stroke-width: 2;
+}
+.miniatura .risco.areia {
+  stroke: #dcd3c6;
+}
+.miniatura .tracejado {
+  stroke-dasharray: 1 4.5;
+}
+.miniatura path.claro {
+  fill: none;
+  stroke: #fffdf8;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.miniatura text {
+  fill: #1e1917;
+  font-size: 10.5px;
+  font-weight: 800;
+  text-anchor: middle;
+}
+.miniatura text.claro {
+  fill: #fffdf8;
+  font-size: 9px;
+}
+
+/* Um adesivo de cada vez: a cena leva 1 s e fica pronta até a fila dar a volta. */
+.miniatura :is(.cai, .brota, .desenha, .fura, .cede, .escreve, .folheia, .sai) {
+  animation: var(--ciclo) calc(0.9s + var(--vez) * 3.5s + var(--em, 0s)) infinite both;
+}
+.miniatura .cai {
+  animation-name: cai;
+}
+.miniatura .brota {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation-name: brota;
+}
+.miniatura .desenha {
+  stroke-dasharray: 1 2;
+  animation-name: desenha;
+}
+.miniatura .fura {
+  animation-name: fura;
+}
+.miniatura .cede {
+  animation-name: cede;
+}
+.miniatura .escreve {
+  animation-name: escreve;
+}
+.miniatura .folheia {
+  transform-origin: 42px 32px;
+  animation-name: folheia;
+}
+.miniatura .sai {
+  animation-name: sai;
+}
+@keyframes cai {
+  0% {
+    opacity: 0;
+    transform: translateY(-15px);
+  }
+  2% {
+    opacity: 1;
+  }
+  4% {
+    transform: translateY(1.5px);
+  }
+  5.5%,
+  96% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}
+@keyframes brota {
+  0% {
+    transform: scale(0);
+  }
+  2.2% {
+    transform: scale(1.18);
+  }
+  3.8%,
+  97% {
+    transform: none;
+  }
+  100% {
+    transform: scale(0);
+  }
+}
+@keyframes desenha {
+  0% {
+    opacity: 1;
+    stroke-dashoffset: 1.05;
+  }
+  4.5%,
+  96% {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+  98.5% {
+    opacity: 0;
+    stroke-dashoffset: 0;
+  }
+  100% {
+    opacity: 0;
+    stroke-dashoffset: 1.05;
+  }
+}
+@keyframes fura {
+  0% {
+    transform: translateX(48px);
+  }
+  4% {
+    transform: translate(25px, -17px) rotate(-7deg);
+  }
+  7.5% {
+    transform: translateY(1.5px);
+  }
+  9%,
+  95% {
+    opacity: 1;
+    transform: none;
+  }
+  97% {
+    opacity: 0;
+    transform: none;
+  }
+  98% {
+    opacity: 0;
+    transform: translateX(48px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(48px);
+  }
+}
+@keyframes cede {
+  0%,
+  2% {
+    transform: translateX(-24px);
+  }
+  7%,
+  96% {
+    transform: none;
+  }
+  98.5%,
+  100% {
+    transform: translateX(-24px);
+  }
+}
+@keyframes escreve {
+  0% {
+    transform: translateX(-12px);
+  }
+  1.5% {
+    transform: translate(-8px, -1.5px);
+  }
+  3% {
+    transform: translate(-4px, 1px);
+  }
+  4.5%,
+  97% {
+    transform: none;
+  }
+  100% {
+    transform: translateX(-12px);
+  }
+}
+@keyframes folheia {
+  0% {
+    transform: scaleX(-1);
+  }
+  7%,
+  100% {
+    transform: none;
+  }
+}
+@keyframes sai {
+  0% {
+    opacity: 0;
+    transform: translateX(-26px);
+  }
+  5% {
+    opacity: 1;
+    transform: translateX(2px);
+  }
+  7%,
+  96% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-6px);
+  }
+}
+.icone {
+  flex: none;
+  width: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.planos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding-top: 38px;
+}
+.planos label {
+  display: flex;
+  flex-direction: column;
+  min-height: 92px;
+  padding: 13px 15px;
+  border-radius: 18px;
+  box-shadow: inset 0 0 0 1.5px var(--linha);
+  transition:
+    background 0.15s,
+    box-shadow 0.15s;
+}
+.planos label:has(:checked) {
+  background: var(--escolhido);
+  box-shadow: inset 0 0 0 2.5px var(--gato-destaque);
+}
+/* O marcador: anel vazio ou círculo cheio com o visto. */
+.planos label::after {
+  content: "";
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px var(--linha);
+}
+.planos label:has(:checked)::after {
+  background: var(--gato-destaque)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%231e1917' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 10.300 2.700 2.700L14 7.500'/%3E%3C/svg%3E");
+  box-shadow: none;
+}
+.nome {
+  font-weight: 600;
+}
+.preco {
+  margin-top: 3px;
+  color: var(--apoio);
+  font-size: 13px;
+}
+.preco b {
+  margin-right: 2px;
+  color: var(--texto);
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+}
+.porMes {
+  color: var(--apoio);
+  font-size: 13px;
+}
+.economia {
+  position: absolute;
+  top: -13px;
+  left: 12px;
+  padding: 3px 10px;
+  border-radius: 12px;
+  background: var(--principal);
+  color: var(--noPrincipal);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.acao {
+  display: grid;
+  justify-items: center;
+  margin-top: auto;
+  padding-top: 16px;
+  font-size: 13px;
+}
+.principal {
+  width: 100%;
+  height: 52px;
+  border-radius: 26px;
+  background: var(--principal);
+  color: var(--noPrincipal);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  transition: transform 0.1s;
+}
+.principal:active {
+  transform: scale(0.98);
+}
+/* Uma linha só embaixo do botão. No formato de uma tela, ela abre o detalhe da cobrança. */
+.prazo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.prazo .icone {
+  width: 18px;
+  color: var(--apoio);
+}
+.paywall footer {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 2px;
+  color: var(--apoio);
+  font-size: 13px;
+}
+.paywall footer > * {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 0 11px;
+  text-decoration: none;
+}
+
+/* A cobrança em detalhe */
+.veu {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  background: rgb(20 15 12 / 45%);
+  animation: aparece 0.2s ease-out;
+}
+.veu[data-saindo="true"],
+.veu[data-saindo="true"] > .painel {
+  animation: 0.2s ease-in reverse forwards aparece;
+}
+.veu[data-saindo="true"] > .painel {
+  animation-name: sobe;
+}
+.painel {
+  display: grid;
+  justify-items: center;
+  width: 100%;
+  padding: 26px var(--lado) calc(var(--base) + 4px);
+  border-radius: 28px 28px 0 0;
+  background: var(--folha);
+  outline: none;
+  animation: sobe 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.painel > :not(button) {
+  width: 100%;
+}
+.painel h2 {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+.painel > .fonte {
+  margin: 18px 0;
+  color: var(--apoio);
+}
+.painel > .enviar {
+  margin-top: 6px;
+}
+
+/* Tela única: benefícios e preço dividem o mesmo espaço, e o papel fica um pouco mais justo. */
+.paywall[data-formato="uma"] {
+  h1 {
+    margin-top: 16px;
+  }
+  .papel {
+    margin-top: 22px;
+    padding-block: 13px 12px;
+  }
+  .barras {
+    gap: 7px;
+    margin-top: 8px;
+  }
+  .papel .fonte {
+    margin-top: 8px;
+  }
+  .papel:has(> .passos) {
+    padding-bottom: 25px;
+  }
+  .passos {
+    padding-bottom: 12px;
+  }
+  .ganhos.ganhos {
+    margin-top: 22px;
+  }
+  .ganhos li {
+    gap: 6px;
+  }
+  .miniatura {
+    width: 58px;
+  }
+  .planos {
+    padding-top: 30px;
+  }
+  .planos label {
+    min-height: 80px;
+    padding-block: 10px 9px;
+  }
+}
+
+.voltar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 44px;
+  margin-left: -4px;
+  font-weight: 600;
+}
+.voltar .icone {
+  width: 18px;
+}
+
+.entra {
+  display: block;
+  animation: entra 0.3s ease-out;
+}
+@keyframes entra {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+@keyframes enche {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes risca {
+  from {
+    scale: 0 1;
+  }
+}
+@keyframes aparece {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes sobe {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@media (hover: hover) {
+  .perfis label:not(:has(:checked)):hover {
+    background: color-mix(in oklab, var(--texto) 5%, transparent);
+  }
+  .provas label:not(:has(:checked)):hover {
+    rotate: 0deg;
+  }
+  .escolha label:not(:has(:checked)):hover {
+    background: color-mix(in oklab, var(--texto) 6%, transparent);
+  }
+  .planos label:not(:has(:checked)):hover {
+    box-shadow: inset 0 0 0 1.5px var(--apoio);
+  }
+  .principal:hover {
+    background: color-mix(in oklab, var(--principal) 88%, var(--gato-acento));
+  }
+  .agoraNao:hover,
+  .enviar:hover,
+  .prazo:is(button):hover,
+  .paywall footer > :hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+/* No celular, a tela é a própria janela. */
+@media (max-width: 759px) {
+  .mesa {
+    display: block;
+    padding: 0;
+  }
+  aside,
+  .barraDoSistema,
+  .barraDeBaixo {
+    display: none;
+  }
+  .aparelho[data-celular] {
+    width: 100%;
+    height: 100dvh;
+    border: 0;
+    border-radius: 0;
+  }
+  .aparelho[data-celular] {
+    --alto: max(12px, env(safe-area-inset-top));
+    --base: max(8px, env(safe-area-inset-bottom));
+  }
+}
+/* Tela baixa: o conteúdo rola, e o botão com o preço fica sempre à vista. */
+@media (max-width: 759px) and (max-height: 790px) {
+  .acao {
+    position: sticky;
+    z-index: 2;
+    bottom: calc(-1 * var(--base));
+    margin-inline: calc(-1 * var(--lado));
+    padding: 8px var(--lado) 0;
+    background: var(--folha);
+  }
+  .acao::before {
+    content: "";
+    position: absolute;
+    inset: auto 0 100%;
+    height: 22px;
+    background: linear-gradient(transparent, var(--folha));
+    pointer-events: none;
+  }
+}
+@media (max-width: 379px) {
+  .ganhos.ganhos {
+    gap: 4px;
+    font-size: 12.5px;
+    letter-spacing: -0.015em;
+  }
+  .papel {
+    --gato-escala: 0.64;
+  }
+  /* O nome mais longo cabe em uma linha: em duas, abriria um vão em todas as provas. */
+  .barras li {
+    font-size: 13.5px;
+    letter-spacing: -0.012em;
+  }
+  .fonte {
+    font-size: 12px;
+  }
+  .prazo {
+    font-size: 13px;
+  }
+  .provas {
+    gap: 6px;
+  }
+  .provas label,
+  .provas > span {
+    padding: 0 5px;
+  }
+}
+@media (max-width: 350px) {
+  .papel {
+    --gato-escala: 0.54;
+  }
+  .barras li {
+    font-size: 12px;
+  }
+  .prazo {
+    font-size: 12px;
+  }
+  .provas {
+    flex-wrap: wrap;
+    row-gap: 14px;
+  }
+  .datas li {
+    grid-template-columns: 90px 1fr;
+    padding-left: 20px;
+  }
+  .paywall footer > * {
+    padding: 0 7px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tempo {
+    display: none;
+  }
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
